@@ -19,20 +19,6 @@ O sistema permite:
 - **VS Code** (ou outra IDE compatível)
 - **Biblioteca externa:** [Gson](https://github.com/google/gson)
 
-### 📂 Estrutura recomendada de pastas:
-Projeto-Final-Java/
-├── lib/
-│ └── gson.jar
-├── src/
-│ ├── Main.java
-│ ├── Cliente.java
-│ ├── Produto.java
-│ ├── Pedido.java
-│ ├── DataManager.java
-│ ├── ...
-└── clientes.json / produtos.json (gerados automaticamente)
-
-
 ### 🚀 Como executar:
 
 1. **Baixe o `gson.jar`**
@@ -72,24 +58,24 @@ Regra	Aplicação
    
 ## ⚙️ Outros Detalhes Técnicos
 
-💾 Persistência: Os dados de clientes e produtos são salvos automaticamente em arquivos clientes.json e produtos.json via Gson.
-🔄 Concorrência: O acesso aos arquivos é controlado via try-with-resources, garantindo que leituras e gravações não entrem em conflito.
-🧠 Tratamento de exceções: Implementado para evitar falhas na leitura e escrita de arquivos.
-🧹 Design limpo: Separação clara entre lógica de negócio, dados e apresentação no terminal.
+- 💾 Persistência: Os dados de clientes e produtos são salvos automaticamente em arquivos clientes.json e produtos.json via Gson.
+- 🔄 Concorrência: O acesso aos arquivos é controlado via try-with-resources, garantindo que leituras e gravações não entrem em conflito.
+- 🧠 Tratamento de exceções: Implementado para evitar falhas na leitura e escrita de arquivos.
+- 🧹 Design limpo: Separação clara entre lógica de negócio, dados e apresentação no terminal.
 
 ### 👥 Funções dos Integrantes do Grupo
 Integrante	Função / Responsabilidade
 
-Gabriel Santos Palermo	💻 Desenvolvimento principal do código (Java + persistência Gson)
-Alisson Klem	💻 Desenvolvimento principal do código (Java + persistência Gson)
+- Gabriel Santos Palermo	💻 Desenvolvimento principal do código (Java + persistência Gson)
+- Alisson Klem	💻 Desenvolvimento principal do código (Java + persistência Gson)
 
 ### 🧠 Tecnologias Utilizadas
-☕ Java 17
-🧩 Gson (Google)
-💻 VS Code
-🧰 Paradigma Orientado a Objetos (POO)
-🧠 Princípios SOLID e Object Calisthenics
+- ☕ Java 17
+- 🧩 Gson (Google)
+- 💻 VS Code
+- 🧰 Paradigma Orientado a Objetos (POO)
+- 🧠 Princípios SOLID e Object Calisthenics
 
-📅 Ano: 2025
-🏫 Curso: Engenharia de Software
-📍 Faculdade: [Universidade Campo Real - Guarapuava]
+- 📅 Ano: 2025
+- 🏫 Curso: Engenharia de Software
+- 📍 Faculdade: [Universidade Campo Real - Guarapuava]
