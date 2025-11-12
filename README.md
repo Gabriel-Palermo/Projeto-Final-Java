@@ -76,6 +76,8 @@ Integrante	Função / Responsabilidade
 - 🧰 Paradigma Orientado a Objetos (POO)
 - 🧠 Princípios SOLID e Object Calisthenics
 
+## Final
+
 - 📅 Ano: 2025
 - 🏫 Curso: Engenharia de Software
 - 📍 Faculdade: [Universidade Campo Real - Guarapuava]
