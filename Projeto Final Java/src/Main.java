@@ -50,12 +50,12 @@ public class Main {
                         exit = true;
                         break;
                     default:
-                        System.out.println("❌ Opção inválida!");
+                        System.out.println("Opção inválida!");
                 }
             } catch (ValidationException ve) {
-                System.out.println("⚠️ Erro: " + ve.getMessage());
+                System.out.println("Erro: " + ve.getMessage());
             } catch (Exception e) {
-                System.out.println("❗ Erro inesperado: " + e.getMessage());
+                System.out.println("Erro inesperado: " + e.getMessage());
             }
         }
 
@@ -66,27 +66,27 @@ public class Main {
         dataManager.salvarClientes(List.copyOf(svc.listClients().values()));
         dataManager.salvarProdutos(List.copyOf(svc.listProducts().values()));
 
-        System.out.println("\n💾 Dados salvos com sucesso!");
-        System.out.println("👋 Aplicação encerrada. Até logo!");
+        System.out.println("\n- Dados salvos com sucesso!");
+        System.out.println("- Aplicação encerrada. Até logo!");
     }
 
     private static void printMenu() {
         System.out.println("\n========= SISTEMA DE GESTÃO DE PEDIDOS =========");
-        System.out.println("1️⃣  - Cadastrar Cliente");
-        System.out.println("2️⃣  - Cadastrar Produto");
-        System.out.println("3️⃣  - Criar Pedido");
-        System.out.println("4️⃣  - Listar Clientes");
-        System.out.println("5️⃣  - Listar Produtos");
-        System.out.println("6️⃣  - Listar Pedidos");
-        System.out.println("0️⃣  - Sair");
+        System.out.println("1 - Cadastrar Cliente");
+        System.out.println("2 - Cadastrar Produto");
+        System.out.println("3 - Criar Pedido");
+        System.out.println("4 - Listar Clientes");
+        System.out.println("5 - Listar Produtos");
+        System.out.println("6 - Listar Pedidos");
+        System.out.println("0 - Sair");
         System.out.println("=================================================");
-        System.out.print("👉 Escolha uma opção: ");
+        System.out.print("Escolha uma opção: ");
     }
 
     private static void createClient() {
-        System.out.print("\n🧍 Nome do cliente: ");
+        System.out.print("\nNome do cliente: ");
         String name = scanner.nextLine();
-        System.out.print("📧 E-mail: ");
+        System.out.print("E-mail: ");
         String email = scanner.nextLine();
 
         Client c = new Client(clientIdSeq++, name, email);
@@ -95,15 +95,15 @@ public class Main {
         // Salvar após cadastro
         dataManager.salvarClientes(List.copyOf(svc.listClients().values()));
 
-        System.out.println("✅ Cliente cadastrado com sucesso!");
+        System.out.println("Cliente cadastrado com sucesso!");
     }
 
     private static void createProduct() {
-        System.out.print("\n📦 Nome do produto: ");
+        System.out.print("\nNome do produto: ");
         String name = scanner.nextLine();
-        System.out.print("💲 Preço: ");
+        System.out.print("Preço: ");
         double price = Double.parseDouble(scanner.nextLine());
-        System.out.print("🏷️ Categoria (ALIMENTOS, ELETRONICOS, LIVROS): ");
+        System.out.print("Categoria (ALIMENTOS, ELETRONICOS, LIVROS): ");
         Category category = Category.valueOf(scanner.nextLine().trim().toUpperCase());
 
         Product p = new Product(productIdSeq++, name, price, category);
@@ -112,16 +112,16 @@ public class Main {
         // Salvar após cadastro
         dataManager.salvarProdutos(List.copyOf(svc.listProducts().values()));
 
-        System.out.println("✅ Produto cadastrado com sucesso!");
+        System.out.println("Produto cadastrado com sucesso!");
     }
 
     private static void createOrder() {
-        System.out.print("\n🧾 ID do cliente: ");
+        System.out.print("\nID do cliente: ");
         int clientId = Integer.parseInt(scanner.nextLine());
         Client client = svc.listClients().get(clientId);
 
         if (client == null) {
-            System.out.println("❌ Cliente não encontrado!");
+            System.out.println("Cliente não encontrado!");
             return;
         }
 
@@ -134,31 +134,31 @@ public class Main {
             int productId = Integer.parseInt(input);
             Product product = svc.listProducts().get(productId);
             if (product == null) {
-                System.out.println("❌ Produto não encontrado!");
+                System.out.println("Produto não encontrado!");
                 continue;
             }
 
             System.out.print("🔢 Quantidade: ");
             int quantity = Integer.parseInt(scanner.nextLine());
             order.addItem(new OrderItem(product, quantity));
-            System.out.println("✅ Item adicionado!");
+            System.out.println("Item adicionado!");
         }
 
         if (order.getItems().isEmpty()) {
-            System.out.println("⚠️ Nenhum item adicionado. Pedido cancelado.");
+            System.out.println("Nenhum item adicionado. Pedido cancelado.");
             return;
         }
 
         svc.addOrder(order);
-        System.out.println("\n🕒 Pedido criado! Adicionado à fila de processamento (ID " + order.getId() + ")");
+        System.out.println("\nPedido criado! Adicionado à fila de processamento (ID " + order.getId() + ")");
     }
 
     private static void listClients() {
         Map<Integer, Client> map = svc.listClients();
         if (map.isEmpty()) {
-            System.out.println("\n❌ Nenhum cliente cadastrado.");
+            System.out.println("\nNenhum cliente cadastrado.");
         } else {
-            System.out.println("\n=== 🧍 CLIENTES CADASTRADOS ===");
+            System.out.println("\n=== CLIENTES CADASTRADOS ===");
             map.values().forEach(System.out::println);
         }
     }
@@ -166,9 +166,9 @@ public class Main {
     private static void listProducts() {
         Map<Integer, Product> map = svc.listProducts();
         if (map.isEmpty()) {
-            System.out.println("\n❌ Nenhum produto cadastrado.");
+            System.out.println("\nNenhum produto cadastrado.");
         } else {
-            System.out.println("\n=== 📦 PRODUTOS CADASTRADOS ===");
+            System.out.println("\n=== PRODUTOS CADASTRADOS ===");
             map.values().forEach(System.out::println);
         }
     }
@@ -178,12 +178,12 @@ public class Main {
         if (map.isEmpty()) {
             System.out.println("\n❌ Nenhum pedido encontrado.");
         } else {
-            System.out.println("\n========= 📋 LISTA DE PEDIDOS =========");
+            System.out.println("\n========= LISTA DE PEDIDOS =========");
             for (Order o : map.values()) {
-                System.out.println("🧾 Pedido #" + o.getId());
-                System.out.println("👤 Cliente: " + o.getClient().getName());
-                System.out.println("📌 Status: " + o.getStatus());
-                System.out.println("🛒 Itens:");
+                System.out.println("Pedido #" + o.getId());
+                System.out.println("Cliente: " + o.getClient().getName());
+                System.out.println("Status: " + o.getStatus());
+                System.out.println("Itens:");
 
                 for (OrderItem item : o.getItems()) {
                     System.out.printf("   - %s | Qtde: %d | Subtotal: R$ %.2f%n",
@@ -192,7 +192,7 @@ public class Main {
                             item.subtotal());
                 }
 
-                System.out.printf("💰 TOTAL: R$ %.2f%n", o.total());
+                System.out.printf("TOTAL: R$ %.2f%n", o.total());
                 System.out.println("------------------------------------------");
             }
         }
